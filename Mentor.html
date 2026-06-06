@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentors Section</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Mentors Section */
+        .mentors {
+            background: white;
+            padding-top: 50px;
+        }
+
+        .ment-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .ment-card-1,
+        .ment-card-2,
+        .ment-card-3 {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .ment-card-1:hover,
+        .ment-card-2:hover,
+        .ment-card-3:hover {
+            transform: translateY(-10px);
+            border-color: #be8652;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .ment-image-1,
+        .ment-image-2,
+        .ment-image-3 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .ment-image-1 img,
+        .ment-image-2 img,
+        .ment-image-3 img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .ment-card-1:hover .ment-image-1 img,
+        .ment-card-2:hover .ment-image-2 img,
+        .ment-card-3:hover .ment-image-3 img {
+            transform: scale(1.05);
+        }
+
+        .ment-badge-1,
+        .ment-badge-2,
+        .ment-badge-3 {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: #be8652;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .ment-info-1 h3,
+        .ment-info-2 h3,
+        .ment-info-3 h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .ment-role-1,
+        .ment-role-2,
+        .ment-role-3 {
+            color: #be8652;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .ment-experience-1,
+        .ment-experience-2,
+        .ment-experience-3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .ment-company-1,
+        .ment-company-2,
+        .ment-company-3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .ment-specialties-1,
+        .ment-specialties-2,
+        .ment-specialties-3 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .ment-specialties-1 span,
+        .ment-specialties-2 span,
+        .ment-specialties-3 span {
+            background: #f0e6dd;
+            color: #be8652;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .mentor-cta {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .mentor-cta h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .mentor-cta p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+                max-width: 100%;
+            }
+
+            .ment-cards {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 1rem;
+                padding: 0 1rem;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .ment-cards::-webkit-scrollbar {
+                display: none;
+            }
+
+            .ment-card-1,
+            .ment-card-2,
+            .ment-card-3 {
+                flex-shrink: 0;
+                width: 280px;
+                scroll-snap-align: start;
+            }
+
+            .mentor-slider-btn {
+                display: block !important;
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background: white;
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                cursor: pointer;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                z-index: 10;
+            }
+
+            .mentor-slider-btn:hover {
+                background: #be8652;
+                color: white;
+                transform: translateY(-50%) scale(1.1);
+            }
+
+            .mentor-prev-btn {
+                left: -20px;
+            }
+
+            .mentor-next-btn {
+                right: -20px;
+            }
+
+            .ment-slider-dots {
+                display: flex;
+                justify-content: center;
+                gap: 0.5rem;
+                margin-top: 2rem;
+            }
+
+            .ment-dot-1,
+            .ment-dot-2,
+            .ment-dot-3 {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: #ccc;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .ment-dot-1.active,
+            .ment-dot-2.active,
+            .ment-dot-3.active {
+                background: #be8652;
+                transform: scale(1.2);
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mentors Section -->
+    <section id="mentors" class="mentors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Your Expert Mentors</h2>
+                <p>Learn from industry veterans who have worked at top companies and have years of practical experience to share with you.</p>
+            </div>
+
+            <div class="ment-slider">
+                <div class="ment-cards">
+                    <div class="ment-card-1">
+                        <div class="ment-image-1">
+                            <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Suraj Singh">
+                            <div class="ment-badge-1">
+                                <i class="fas fa-award"></i>
+                            </div>
+                        </div>
+                        <div class="ment-info-1">
+                            <h3>Suraj Singh</h3>
+                            <p class="ment-role-1">Digital Marketing Expert</p>
+                            <p class="ment-experience-1">8+ Years Experience</p>
+                            <p class="ment-company-1">Ex-Google, Meta</p>
+                            <div class="ment-specialties-1">
+                                <span>SEO</span>
+                                <span>SEM</span>
+                                <span>Social Media Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ment-card-2">
+                        <div class="ment-image-2">
+                            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Jane Smith">
+                            <div class="ment-badge-2">
+                                <i class="fas fa-award"></i>
+                            </div>
+                        </div>
+                        <div class="ment-info-2">
+                            <h3>Jane Smith</h3>
+                            <p class="ment-role-2">Full Stack Developer</p>
+                            <p class="ment-experience-2">10+ Years Experience</p>
+                            <p class="ment-company-2">Ex-Amazon, Microsoft</p>
+                            <div class="ment-specialties-2">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>Cloud Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ment-card-3">
+                        <div class="ment-image-3">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Geeta Verma">
+                            <div class="ment-badge-3">
+                                <i class="fas fa-award"></i>
+                            </div>
+                        </div>
+                        <div class="ment-info-3">
+                            <h3>Geeta Verma</h3>
+                            <p class="ment-role-3">Data Science Mentor</p>
+                            <p class="ment-experience-3">12+ Years Experience</p>
+                            <p class="ment-company-3">Ex-IBM, Oracle</p>
+                            <div class="ment-specialties-3">
+                                <span>Machine Learning</span>
+                                <span>AI</span>
+                                <span>Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ment-slider-dots" id="mentor-slider-dots" style="display: none;">
+                    <span class="ment-dot-1 active" data-slide="0"></span>
+                    <span class="ment-dot-2" data-slide="1"></span>
+                    <span class="ment-dot-3" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mentor Slider
+        class MentorSlider {
+            constructor() {
+                this.currentSlide = 0;
+                this.slides = document.querySelectorAll('.ment-card-1, .ment-card-2, .ment-card-3');
+                this.dots = document.querySelectorAll('.ment-dot-1, .ment-dot-2, .ment-dot-3');
+                this.prevBtn = document.getElementById('mentor-prev-btn');
+                this.nextBtn = document.getElementById('mentor-next-btn');
+                this.sliderContainer = document.querySelector('.ment-cards');
+                this.autoSlideInterval = null;
+
+                this.init();
+            }
+
+            init() {
+                // Check if we're on mobile
+                if (window.innerWidth <= 768) {
+                    this.showMobileControls();
+                    this.addEventListeners();
+                    this.startAutoSlide();
+                    this.addTouchSupport();
+                }
+
+                // Re-check on window resize
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth <= 768) {
+                        this.showMobileControls();
+                        if (!this.autoSlideInterval) {
+                            this.startAutoSlide();
+                        }
+                    } else {
+                        this.hideMobileControls();
+                        this.stopAutoSlide();
+                    }
+                });
+            }
+
+            showMobileControls() {
+                this.prevBtn.style.display = 'block';
+                this.nextBtn.style.display = 'block';
+                document.getElementById('ment-slider-dots').style.display = 'flex';
+            }
+
+            hideMobileControls() {
+                this.prevBtn.style.display = 'none';
+                this.nextBtn.style.display = 'none';
+                document.getElementById('ment-slider-dots').style.display = 'none';
+            }
+
+            addEventListeners() {
+                this.prevBtn.addEventListener('click', () => this.prevSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                });
+
+                // Pause auto-slide on hover
+                const slider = document.querySelector('.ment-slider');
+                slider.addEventListener('mouseenter', () => this.stopAutoSlide());
+                slider.addEventListener('mouseleave', () => this.startAutoSlide());
+            }
+
+            addTouchSupport() {
+                let startX = 0;
+                let endX = 0;
+
+                this.sliderContainer.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                });
+
+                this.sliderContainer.addEventListener('touchend', (e) => {
+                    endX = e.changedTouches[0].clientX;
+                    this.handleSwipe(startX, endX);
+                });
+            }
+
+            handleSwipe(startX, endX) {
+                const diff = startX - endX;
+                const threshold = 50;
+
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0) {
+                        this.nextSlide();
+                    } else {
+                        this.prevSlide();
+                    }
+                }
+            }
+
+            showSlide(index) {
+                const cardWidth = 280 + 16; // card width + gap
+                const scrollPosition = index * cardWidth;
+
+                this.sliderContainer.scrollTo({
+                    left: scrollPosition,
+                    behavior: 'smooth'
+                });
+
+                // Update dots
+                this.dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                this.currentSlide = index;
+            }
+
+            nextSlide() {
+                const nextIndex = (this.currentSlide + 1) % this.slides.length;
+                this.showSlide(nextIndex);
+            }
+
+            prevSlide() {
+                const prevIndex = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+                this.showSlide(prevIndex);
+            }
+
+            goToSlide(index) {
+                this.showSlide(index);
+            }
+
+            startAutoSlide() {
+                if (window.innerWidth <= 768) {
+                    this.autoSlideInterval = setInterval(() => {
+                        this.nextSlide();
+                    }, 4000); // Change slide every 4 seconds
+                }
+            }
+
+            stopAutoSlide() {
+                if (this.autoSlideInterval) {
+                    clearInterval(this.autoSlideInterval);
+                    this.autoSlideInterval = null;
+                }
+            }
+        }
+
+        // Initialize mentor slider when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new MentorSlider();
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.ment-card-1, .ment-card-2, .ment-card-3');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
